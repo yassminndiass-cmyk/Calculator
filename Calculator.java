@@ -11,8 +11,7 @@ public class Calculator {
     Color customLightGray = new Color(212, 212, 210);
     Color customDarkGray = new Color(80, 80, 80);
     Color customBlack = new Color(28, 28, 28);
-    // Alterado de vermelho para rosa
-    Color customPink = new Color(255, 105, 180); // Era customRed
+    Color customPink = new Color(255, 105, 180); 
 
     String[] buttonValues = {
         "AC", "+/-", "%", "÷", 
@@ -24,19 +23,16 @@ public class Calculator {
     String[] rightSymbols = {"÷", "×", "-", "+", "="};
     String[] topSymbols = {"AC", "+/-", "%"};
     
-    // Título alterado aqui
-    JFrame frame = new JFrame("Yasmim Calculadora"); // Era "Calculadora do Christian"
+    JFrame frame = new JFrame("Yasmim Calculadora"); 
     JLabel displayLabel = new JLabel();
     JPanel displayPanel = new JPanel();
     JPanel buttonsPanel = new JPanel();
 
-    //A+B, A-B, A*B, A/B
     String A = "0";
     String operator = null;
     String B = null;
 
     Calculator() {
-        // frame.setVisible(true);
         frame.setSize(boardWidth, boardHeight);
         frame.setLocationRelativeTo(null);
         frame.setResizable(false);
@@ -70,8 +66,7 @@ public class Calculator {
                 button.setForeground(customBlack);
             }
             else if (Arrays.asList(rightSymbols).contains(buttonValue)) {
-                // Cor aplicada aqui
-                button.setBackground(customPink); // Era customRed
+                button.setBackground(customPink); 
                 button.setForeground(Color.white);
             }
             else {
@@ -131,7 +126,7 @@ B = "0";
                             displayLabel.setText(removeZeroDecimal(numDisplay));
                         }
                     }
-                    else { //digits or . 
+                    else {
                         if (buttonValue == ".") {
                             if (!displayLabel.getText().contains(buttonValue)) {
                                 displayLabel.setText(displayLabel.getText() + buttonValue);
@@ -165,4 +160,5 @@ B = "0";
         return Double.toString(numDisplay);
     }
 }
+
 

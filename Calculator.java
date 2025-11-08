@@ -11,7 +11,8 @@ public class Calculator {
     Color customLightGray = new Color(212, 212, 210);
     Color customDarkGray = new Color(80, 80, 80);
     Color customBlack = new Color(28, 28, 28);
-    Color customOrange = new Color(255, 149, 0);
+    // Alterado de vermelho para rosa
+    Color customPink = new Color(255, 105, 180); // Era customRed
 
     String[] buttonValues = {
         "AC", "+/-", "%", "÷", 
@@ -23,7 +24,8 @@ public class Calculator {
     String[] rightSymbols = {"÷", "×", "-", "+", "="};
     String[] topSymbols = {"AC", "+/-", "%"};
     
-    JFrame frame = new JFrame("Calculator");
+    // Título alterado aqui
+    JFrame frame = new JFrame("Yasmim Calculadora"); // Era "Calculadora do Christian"
     JLabel displayLabel = new JLabel();
     JPanel displayPanel = new JPanel();
     JPanel buttonsPanel = new JPanel();
@@ -68,7 +70,8 @@ public class Calculator {
                 button.setForeground(customBlack);
             }
             else if (Arrays.asList(rightSymbols).contains(buttonValue)) {
-                button.setBackground(customOrange);
+                // Cor aplicada aqui
+                button.setBackground(customPink); // Era customRed
                 button.setForeground(Color.white);
             }
             else {
@@ -98,7 +101,7 @@ public class Calculator {
                                     displayLabel.setText(removeZeroDecimal(numA*numB));
                                 }
                                 else if (operator == "÷") {
-                                    displayLabel.setText(removeZeroDecimal(numA/numB));
+                                    displayFocuseLabel.setText(removeZeroDecimal(numA/numB));
                                 }
                                 clearAll();
                             }
@@ -107,7 +110,7 @@ public class Calculator {
                             if (operator == null) {
                                 A = displayLabel.getText();
                                 displayLabel.setText("0");
-                                B = "0";
+B = "0";
                             }
                             operator = buttonValue;
                         }
@@ -162,3 +165,4 @@ public class Calculator {
         return Double.toString(numDisplay);
     }
 }
+
